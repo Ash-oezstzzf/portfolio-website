@@ -14,6 +14,7 @@ Create a responsive portfolio page that explains the service focus and presents 
 ## Build and verification
 
 - Static site: no build step; open `index.html` in a browser or use a static file server.
+- Static integrity check passed: exactly three project cards are present and all in-page navigation anchors resolve.
 - Project API and app tests are documented in the three project process logs.
 
 ## GitHub status
