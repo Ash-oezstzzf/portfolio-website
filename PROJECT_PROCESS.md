@@ -1,0 +1,21 @@
+# Website process log
+
+## Goal
+
+Create a responsive portfolio page that explains the service focus and presents the three software projects as realistic demonstrations.
+
+## Work completed
+
+1. Created a static, mobile-responsive page with a clear headline, service areas, three project cards, delivery process, and contact section.
+2. Added inline CSS illustrations for the API, task dashboard, and code migration. The page has no build dependencies or analytics.
+3. Added repository link placeholders because GitHub sign-in is required before the repositories can be created and linked.
+4. Added a reserved `.test` email placeholder and noted that a preferred public contact address or Fiverr profile must replace it before publishing.
+
+## Build and verification
+
+- Static site: no build step; open `index.html` in a browser or use a static file server.
+- Project API and app tests are documented in the three project process logs.
+
+## GitHub status
+
+The website is in its own local folder. GitHub repository creation and linking are waiting for sign-in in the saved GitHub browser tab. No code has been uploaded yet.
