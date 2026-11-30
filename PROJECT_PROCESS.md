@@ -20,3 +20,9 @@ Create a responsive portfolio page that explains the service focus and presents 
 ## GitHub status
 
 The website is in its own local folder. GitHub repository creation and linking are waiting for sign-in in the saved GitHub browser tab. No code has been uploaded yet.
+# Two-project portfolio update — 2026-11-30
+
+- Updated the selected work section to feature Employee Management and Taskflow, with their PostgreSQL, UUID, authentication, authorization, and validation features.
+- Replaced placeholder repository links with the two public GitHub repositories and made their external-link behavior safe with `noopener noreferrer`.
+- Removed the COBOL migration card while that project is deferred, updated the technology summary, and changed the work grid to two responsive columns.
+- The page remains static, collects no form submissions, and includes no analytics. No personal details or secrets were added.
