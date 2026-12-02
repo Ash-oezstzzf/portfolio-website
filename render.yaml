@@ -1,0 +1,67 @@
+# Render Blueprint for the two live portfolio demos.
+# Each app is one Docker web service (Spring Boot API that also serves its Angular UI).
+# Render's free plan allows one free Postgres per workspace, so both apps share it, each in its own schema.
+databases:
+  - name: portfolio-demo-db
+    plan: free
+    region: singapore
+    databaseName: portfolio_demo
+    user: portfolio_demo_app
+    ipAllowList: [] # internal connections only
+
+services:
+  - type: web
+    name: employee-directory-demo
+    runtime: docker
+    repo: https://github.com/Ash-oezstzzf/employee-management-api
+    branch: main
+    dockerContext: .
+    dockerfilePath: ./deploy/render/Dockerfile
+    plan: free
+    region: singapore
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: DATABASE_URL
+        fromDatabase: { name: portfolio-demo-db, property: connectionString }
+      - key: DB_USERNAME
+        fromDatabase: { name: portfolio-demo-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: portfolio-demo-db, property: password }
+      - key: DB_SCHEMA
+        value: employees
+      - key: SPRING_FLYWAY_SCHEMAS
+        value: employees
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SERVER_FORWARD_HEADERS_STRATEGY
+        value: native
+
+  - type: web
+    name: taskflow-demo
+    runtime: docker
+    repo: https://github.com/Ash-oezstzzf/task-management-app
+    branch: main
+    dockerContext: .
+    dockerfilePath: ./deploy/render/Dockerfile
+    plan: free
+    region: singapore
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: DATABASE_URL
+        fromDatabase: { name: portfolio-demo-db, property: connectionString }
+      - key: DB_USERNAME
+        fromDatabase: { name: portfolio-demo-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: portfolio-demo-db, property: password }
+      - key: DB_SCHEMA
+        value: tasks
+      - key: SPRING_FLYWAY_SCHEMAS
+        value: tasks
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SERVER_FORWARD_HEADERS_STRATEGY
+        value: native
