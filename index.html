@@ -66,7 +66,7 @@
 
           <div class="explorer-panel" role="tabpanel" id="panel-ui" aria-labelledby="tab-ui" tabindex="0">
             <p class="panel-title">Signal store, readonly to the outside</p>
-            <pre><code><span class="c">// Taskflow · task.store.ts</span>
+            <pre tabindex="0"><code><span class="c">// Taskflow · task.store.ts</span>
 <span class="k">private readonly</span> _tasks = <span class="f">signal</span>&lt;TaskItem[]&gt;([]);
 <span class="k">private readonly</span> _loading = <span class="f">signal</span>(<span class="k">false</span>);
 
@@ -78,7 +78,7 @@
 
           <div class="explorer-panel" role="tabpanel" id="panel-api" aria-labelledby="tab-api" tabindex="0" hidden>
             <p class="panel-title">Cookie session with CSRF protection</p>
-            <pre><code><span class="c">// Taskflow · SecurityConfig.java</span>
+            <pre tabindex="0"><code><span class="c">// Taskflow · SecurityConfig.java</span>
 <span class="k">return</span> http
   <span class="c">// double submit: Angular echoes XSRF-TOKEN</span>
   .<span class="f">csrf</span>(csrf -&gt; csrf.<span class="f">spa</span>()
@@ -91,7 +91,7 @@
 
           <div class="explorer-panel" role="tabpanel" id="panel-data" aria-labelledby="tab-data" tabindex="0" hidden>
             <p class="panel-title">Versioned migrations, ownership in the schema</p>
-            <pre><code><span class="c">-- Taskflow · V2__task_owners_and_login_lockout.sql</span>
+            <pre tabindex="0"><code><span class="c">-- Taskflow · V2__task_owners_and_login_lockout.sql</span>
 <span class="k">ALTER TABLE</span> tasks <span class="k">ADD COLUMN IF NOT EXISTS</span>
   owner_id uuid <span class="k">REFERENCES</span> app_users(id)
   <span class="k">ON DELETE SET NULL</span>;
@@ -103,7 +103,7 @@
 
           <div class="explorer-panel" role="tabpanel" id="panel-tests" aria-labelledby="tab-tests" tabindex="0" hidden>
             <p class="panel-title">Tests that pin the behaviour down</p>
-            <pre><code><span class="c">// Abfahrt · swiss-api.spec.ts</span>
+            <pre tabindex="0"><code><span class="c">// Abfahrt · swiss-api.spec.ts</span>
 <span class="f">it</span>(<span class="s">'interpolates between stops by time'</span>, () =&gt; {
   <span class="k">const</span> p = <span class="f">estimatePosition</span>(trip, <span class="f">t</span>(<span class="n">5</span>))!;
   <span class="f">expect</span>(p.from).<span class="f">toBe</span>(<span class="s">'A'</span>);
@@ -220,9 +220,9 @@
         </ol>
       </section>
 
-      <section class="contact-section" id="contact"><div><p class="eyebrow">HIRING OR HAVE A PROJECT?</p><h2>Let’s talk about<br><em>what you’re building.</em></h2><p>I’m looking for a frontend or full-stack role in Germany or Switzerland, and I’m happy to discuss freelance work too.</p></div><div class="contact-actions"><a class="button light" href="https://github.com/Ash-oezstzzf" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a><small class="contact-note">Browse the code, open an issue, or reach out through my GitHub profile.</small></div></section>
+      <section class="contact-section" id="contact"><div><p class="eyebrow">HIRING OR HAVE A PROJECT?</p><h2>Let’s talk about<br><em>what you’re building.</em></h2><p>I’m looking for a frontend or full-stack role in Germany or Switzerland, and I’m happy to discuss freelance work too.</p></div><div class="contact-actions"><a class="button light" href="mailto:ashwin1872004@gmail.com">Email me <span aria-hidden="true">→</span></a><small class="contact-note">ashwin1872004@gmail.com</small><div class="contact-links"><a class="button outline" href="https://www.linkedin.com/in/ashwin-s-oezstzzf/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="button outline" href="https://github.com/Ash-oezstzzf" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div></div></section>
     </main>
-    <footer><a class="wordmark" href="#top"><span class="mark" aria-hidden="true">/</span> build<span class="muted">well</span></a><span>Angular · TypeScript · Java · Spring Boot</span><a href="#top">Back to top ↑</a></footer>
+    <footer><a class="wordmark" href="#top"><span class="mark" aria-hidden="true">/</span> build<span class="muted">well</span></a><span>Angular · TypeScript · Java · Spring Boot</span><span class="footer-links"><a href="mailto:ashwin1872004@gmail.com">Email</a><a href="https://www.linkedin.com/in/ashwin-s-oezstzzf/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/Ash-oezstzzf" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#top">Back to top ↑</a></span></footer>
   </div>
 </body>
 </html>

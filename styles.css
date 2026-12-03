@@ -196,9 +196,15 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; 
 .button.light { background: var(--lime); color: #203a2b; }
 .button.light:hover { background: #d2ff96; }
 .contact-note { color: #c6d4ca; font-size: 13px; }
+.contact-note { user-select: all; }
+.contact-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.button.outline { background: transparent; color: #eef3ee; border: 1px solid rgba(238, 243, 238, 0.45); padding: 12px 18px; }
+.button.outline:hover { border-color: var(--lime); color: var(--lime); }
+.footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
 
 footer { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--ink-faint); font-size: 14px; }
-footer > a:last-child { color: var(--ink-soft); text-decoration: none; }
+footer > a:last-child, .footer-links a { color: var(--ink-soft); text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
 
 /* Reveal on scroll (only when the script runs and motion is welcome) */
 .reveal-ready .stats > div:not(.in), .reveal-ready .section-heading:not(.in), .reveal-ready .filters:not(.in), .reveal-ready .project-card:not(.in), .reveal-ready .approach-title:not(.in), .reveal-ready .steps li:not(.in), .reveal-ready .contact-section:not(.in) { opacity: 0; transform: translateY(18px); }
