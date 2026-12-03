@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111b19">
-  <meta name="description" content="Angular frontend developer with Java and Spring Boot: four live apps, including real-time Swiss departures and an electricity price dashboard.">
-  <title>Angular and Java Developer Portfolio | Abfahrt, Stromblick, PeopleDesk, Taskflow</title>
+  <meta name="description" content="Angular frontend developer with Java and Spring Boot: five live apps, including real-time Swiss departures, an electricity price dashboard and a peer-to-peer team board.">
+  <title>Angular and Java Developer Portfolio | Abfahrt, Stromblick, Pinwall, PeopleDesk, Taskflow</title>
   <script>
     // Apply the saved or system theme before the first paint, so the page never flashes the wrong colours.
     (function () {
@@ -116,7 +116,7 @@
       </section>
 
       <section class="stats" aria-label="In numbers">
-        <div><b data-count="4">4</b><span>live apps you can try</span></div>
+        <div><b data-count="5">5</b><span>live apps you can try</span></div>
         <div><b data-count="6">6</b><span>interface languages</span></div>
         <div><b data-count="100" data-suffix="+">100+</b><span>automated tests</span></div>
         <div><b>AA</b><span>WCAG 2.1 accessibility</span></div>
@@ -124,7 +124,7 @@
 
       <section class="work-section" id="work">
         <div class="section-heading">
-          <div><p class="eyebrow">SELECTED WORK <span class="lime">/ 01—04</span></p><h2>Live apps.<br><em>Production habits.</em></h2></div>
+          <div><p class="eyebrow">SELECTED WORK <span class="lime">/ 01—05</span></p><h2>Live apps.<br><em>Production habits.</em></h2></div>
           <p class="section-note">Every project runs live, is accessible, and is checked on every push by automated tests.</p>
         </div>
 
@@ -179,7 +179,7 @@
 
           <article class="project-card featured-card featured-shot" data-tags="angular data">
             <div class="featured-copy">
-              <div class="card-top"><span class="project-number">02 / FRONTEND · DATA</span><span class="new-badge">NEW</span></div>
+              <div class="card-top"><span class="project-number">02 / FRONTEND · DATA</span></div>
               <p class="project-kicker">STROMBLICK · ELECTRICITY PRICES DE · AT · CH</p>
               <h3>When is power cheapest and greenest?</h3>
               <p>Day-ahead prices, the generation mix and renewable forecasts for Germany, Austria and Switzerland, updated hourly. A planner finds the cheapest hours to run the dishwasher or charge the car. The charts are hand-built in SVG, with table views and keyboard reading; a GitHub Actions pipeline fetches, validates and publishes the data every hour.</p>
@@ -196,14 +196,26 @@
             <div class="project-visual shot"><img src="images/stromblick.webp" width="960" height="600" loading="lazy" alt="Stromblick dashboard for Germany: price now 74.94 ct/kWh, today's low and high, a planner showing the cheapest 3 hours tomorrow, and a bar chart of the price over the day"></div>
           </article>
 
+          <article class="project-card featured-card featured-shot" data-tags="angular realtime">
+            <div class="featured-copy">
+              <div class="card-top"><span class="project-number">03 / FRONTEND · REAL-TIME · OFFLINE</span><span class="new-badge">NEW</span></div>
+              <p class="project-kicker">PINWALL · LIVE TEAM BOARDS</p>
+              <h3>A shared wall, no server in the middle.</h3>
+              <p>Retros, kanban and brainstorms that sync browser to browser in real time. The board is a CRDT (Yjs), so two people typing in one note keep both edits, and edits made offline merge when you reconnect. Peers connect over encrypted WebRTC; the board key stays in the link's #fragment and never reaches a server. Presence rings, drag and drop by mouse, touch or keyboard, and undo of your own changes only.</p>
+              <div class="tags"><span>Angular 22</span><span>Yjs CRDT</span><span>WebRTC P2P</span><span>IndexedDB · offline</span><span>CDK drag and drop</span><span>Playwright + axe</span></div>
+              <div class="card-bottom"><span class="demo-label">LIVE APP</span><span class="card-links"><a class="repo-link" href="https://ash-oezstzzf.github.io/pinwall/" target="_blank" rel="noopener noreferrer">Open the app <span aria-hidden="true">↗</span></a><a class="repo-link" href="https://github.com/Ash-oezstzzf/pinwall" target="_blank" rel="noopener noreferrer">Code on GitHub <span aria-hidden="true">↗</span></a></span></div>
+            </div>
+            <div class="project-visual shot"><img src="images/pinwall.webp" width="960" height="600" loading="lazy" alt="Pinwall retrospective board with three columns (Went well, To improve, Action items) of tilted, colour-coded sticky notes with vote counts"></div>
+          </article>
+
           <article class="project-card" data-tags="angular spring security">
-            <div class="card-top"><span class="project-number">03 / FULL STACK</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div class="card-top"><span class="project-number">04 / FULL STACK</span><span class="card-arrow" aria-hidden="true">↗</span></div>
             <div class="project-visual shot"><img src="images/peopledesk.webp" width="960" height="600" loading="lazy" alt="PeopleDesk employee directory with summary cards, search and an employee table where some salaries are shown as hidden"></div>
             <div class="project-body"><p class="project-kicker">PEOPLEDESK · EMPLOYEE DIRECTORY</p><h3>Find people fast. Keep salaries private.</h3><p>An HR directory with search, department views and CSV export. Angular signals, typed forms and lazy routes on a Spring Boot 4 API. Only a record's owner sees its salary, which the server enforces.</p><div class="tags"><span>Angular 22</span><span>Signals</span><span>Spring Boot 4</span><span>PostgreSQL</span><span>6 languages</span><span>WCAG 2.1 AA</span></div><div class="card-bottom"><span class="demo-label">LIVE DEMO</span><span class="card-links"><a class="repo-link" href="https://employee-directory-demo-6f32.onrender.com/" target="_blank" rel="noopener noreferrer">Open the app <span aria-hidden="true">↗</span></a><a class="repo-link" href="https://github.com/Ash-oezstzzf/employee-management-api" target="_blank" rel="noopener noreferrer">Code on GitHub <span aria-hidden="true">↗</span></a></span></div></div>
           </article>
 
           <article class="project-card task-card" data-tags="angular spring security">
-            <div class="card-top"><span class="project-number">04 / FULL STACK</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div class="card-top"><span class="project-number">05 / FULL STACK</span><span class="card-arrow" aria-hidden="true">↗</span></div>
             <div class="project-visual shot"><img src="images/taskflow.webp" width="960" height="600" loading="lazy" alt="Taskflow board with open, in progress and completed counts and three columns of task cards"></div>
             <div class="project-body"><p class="project-kicker">TASKFLOW · TEAM TASK BOARD</p><h3>Give a small team shared clarity.</h3><p>A three-column task board with priorities, due dates, search and one-click moves. A signal store, functional guards and interceptor, and dialogs that manage focus, on a Spring Boot 4 API.</p><div class="tags"><span>Angular 22</span><span>Signal store</span><span>Playwright</span><span>Spring Security</span><span>6 languages</span><span>WCAG 2.1 AA</span></div><div class="card-bottom"><span class="demo-label">LIVE DEMO</span><span class="card-links"><a class="repo-link" href="https://taskflow-demo-8zfa.onrender.com/" target="_blank" rel="noopener noreferrer">Open the app <span aria-hidden="true">↗</span></a><a class="repo-link" href="https://github.com/Ash-oezstzzf/task-management-app" target="_blank" rel="noopener noreferrer">Code on GitHub <span aria-hidden="true">↗</span></a></span></div></div>
           </article>

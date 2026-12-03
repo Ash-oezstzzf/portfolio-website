@@ -1,6 +1,6 @@
 # Software Portfolio Website
 
-Responsive, static portfolio page for an Angular and Java developer. It presents four live apps (Abfahrt, Stromblick, PeopleDesk and Taskflow) and links to their GitHub repositories.
+Responsive, static portfolio page for an Angular and Java developer. It presents five live apps (Abfahrt, Stromblick, Pinwall, PeopleDesk and Taskflow) and links to their GitHub repositories.
 
 Interactive parts, all in plain JavaScript (`script.js`) as progressive enhancement: a light/dark theme toggle, a stack explorer (accessible tabs with real code from the projects), project filters, count-up numbers and reveal-on-scroll (both off with reduced motion), and a live Swiss departure board that asks transport.opendata.ch for data only after the visitor clicks.
 
