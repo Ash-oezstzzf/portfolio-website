@@ -33,3 +33,8 @@ The website is in its own local folder. GitHub repository creation and linking a
 - Project cards now show real screenshots of PeopleDesk and Taskflow (`images/*.webp`, 960x600) and describe what each demonstrates; the cobol2java converter is back as a full-width card with real converter output.
 - Replaced Google Fonts with system font stacks, so the page makes no third-party requests.
 - Checked at 1440px and 390px widths.
+
+# Portfolio update - 2026-12-03 (later)
+
+- Removed the cobol2java card, its card-only styles and its mentions in the page title, description and README. The page now presents PeopleDesk and Taskflow.
+- Checked at 1440px and 390px widths: two cards, no horizontal overflow.

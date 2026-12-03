@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111b19">
-  <meta name="description" content="Angular frontend developer with a Java, Spring Boot and COBOL background: two live full-stack demos and a COBOL-to-Java converter.">
-  <title>Angular and Java Developer Portfolio | PeopleDesk, Taskflow, cobol2java</title>
+  <meta name="description" content="Angular frontend developer with a Java, Spring Boot and COBOL background: two live full-stack demos.">
+  <title>Angular and Java Developer Portfolio | PeopleDesk, Taskflow</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -48,7 +48,7 @@
       </section>
 
       <section class="work-section" id="work">
-        <div class="section-heading"><div><p class="eyebrow">SELECTED WORK <span class="lime">/ 01—03</span></p><h2>Live demos.<br><em>Production habits.</em></h2></div><p class="section-note">Both apps are live in six languages (English, German, French, Italian, Spanish and Hindi), accessible, and checked on every push by unit, end-to-end, accessibility and security tests.</p></div>
+        <div class="section-heading"><div><p class="eyebrow">SELECTED WORK <span class="lime">/ 01—02</span></p><h2>Live demos.<br><em>Production habits.</em></h2></div><p class="section-note">Both apps are live in six languages (English, German, French, Italian, Spanish and Hindi), accessible, and checked on every push by unit, end-to-end, accessibility and security tests.</p></div>
         <div class="project-grid">
           <article class="project-card employee-card">
             <div class="card-top"><span class="project-number">01 / FULL STACK</span><span class="card-arrow" aria-hidden="true">↗</span></div>
@@ -62,32 +62,6 @@
             <div class="project-body"><p class="project-kicker">TASKFLOW · TEAM TASK BOARD</p><h3>Give a small team shared clarity.</h3><p>A three-column task board with priorities, due dates, search and one-click moves. A signal store, functional guards and interceptor, and dialogs that manage focus, on a Spring Boot 4 API.</p><div class="tags"><span>Angular 22</span><span>Signal store</span><span>Playwright</span><span>Spring Security</span><span>6 languages</span><span>WCAG 2.1 AA</span></div><div class="card-bottom"><span class="demo-label">LIVE DEMO</span><span class="card-links"><a class="repo-link" href="https://taskflow-demo-8zfa.onrender.com/" target="_blank" rel="noopener noreferrer">Open the app <span>↗</span></a><a class="repo-link" href="https://github.com/Ash-oezstzzf/task-management-app" target="_blank" rel="noopener noreferrer">Code on GitHub <span>↗</span></a></span></div></div>
           </article>
 
-          <article class="project-card wide-card">
-            <div class="card-top"><span class="project-number">03 / MODERNIZATION</span><span class="card-arrow" aria-hidden="true">↗</span></div>
-            <div class="wide-layout">
-              <div class="code-visual" role="img" aria-label="A COBOL paragraph and the Java method cobol2java generates from it">
-                <div class="code-pane"><small>CUSTUPDT.cbl</small><pre><code>0000-START.
-    PERFORM 1000-OPEN
-    PERFORM 2000-DISPATCH
-        UNTIL END-OF-TRANS
-    PERFORM 9000-CLOSE
-    STOP RUN.</code></pre></div>
-                <span class="code-arrow" aria-hidden="true">→</span>
-                <div class="code-pane java"><small>P0000MainModule.java</small><pre><code>public void p0000Start() {
-  prog.p1000InitializeModule.p1000Open();
-  perform2: while (!(ws.getWsSwitches()
-      .isEndOfTrans())) {
-    prog.p2000ProcessTransModule
-        .p2000Dispatch();
-  }
-  prog.p9000TerminateModule.p9000Close();
-  throw new CobolRuntime
-      .StopRun(prog.returnCode);
-}</code></pre></div>
-              </div>
-              <div class="project-body"><p class="project-kicker">COBOL2JAVA · CONVERTER</p><h3>Move COBOL to readable Java, without losing behaviour.</h3><p>A command-line converter that turns COBOL programs into compilable Java: records as typed POJOs that keep COBOL's byte layout, DB2, IMS and file access in a data-service layer, and one module per section that keeps PERFORM and GO TO semantics. Every program gets a report of anything left to review.</p><div class="tags"><span>Java 17</span><span>COBOL</span><span>DB2 / IMS / VSAM</span><span>Parsing</span><span>CI tested</span></div><div class="card-bottom"><span class="demo-label">COMMAND-LINE TOOL</span><span class="card-links"><a class="repo-link" href="https://github.com/Ash-oezstzzf/cobol-java-modernization" target="_blank" rel="noopener noreferrer">Code on GitHub <span>↗</span></a></span></div></div>
-            </div>
-          </article>
         </div>
         <p class="github-status" id="github-status"><span class="status-dot"></span> The demos run on a free tier: the first visit after a quiet spell can take up to a minute while the server wakes up. Sign up with any made-up email to try them.</p>
       </section>

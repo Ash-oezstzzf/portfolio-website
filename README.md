@@ -1,6 +1,6 @@
 # Software Portfolio Website
 
-Responsive, static portfolio page for an Angular and Java developer. It presents the two live full-stack demos (PeopleDesk and Taskflow, with real screenshots in `images/`) and the cobol2java converter, and links to their GitHub repositories.
+Responsive, static portfolio page for an Angular and Java developer. It presents the two live full-stack demos (PeopleDesk and Taskflow, with real screenshots in `images/`), and links to their GitHub repositories.
 
 ## Preview
 
