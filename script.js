@@ -52,7 +52,8 @@
       var shown = 0;
       cards.forEach(function (card) {
         var match = tag === 'all' || card.dataset.tags.split(' ').indexOf(tag) >= 0;
-        card.classList.toggle('dimmed', !match);
+        // Hidden rather than faded: faded text would fail contrast, and screen readers skip hidden cards.
+        card.hidden = !match;
         if (match) shown++;
       });
       filterStatus.textContent = tag === 'all' ? 'Showing all projects.' : shown + ' of ' + cards.length + ' projects use ' + button.textContent + '.';
@@ -177,4 +178,57 @@
   loadButton.addEventListener('click', start);
   select.addEventListener('change', function () { if (started) start(); });
   document.addEventListener('visibilitychange', function () { if (started && !document.hidden) load(); });
+
+  // ---- Stromblick: live price strip -------------------------------------------
+  // Reads the hourly data file Stromblick publishes on this same site; no third-party request.
+  // Off GitHub Pages (local preview) the file is missing and the strip simply stays hidden.
+  var strip = document.querySelector('.strom-live');
+  if (strip && window.fetch) {
+    var dataUrl = location.hostname.endsWith('github.io') ? '/stromblick/data/de.json' : 'https://ash-oezstzzf.github.io/stromblick/data/de.json';
+    var dayFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' });
+    var clockFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    var ct = function (eur) { return (eur / 10).toFixed(2); };
+    var loadStrom = function () {
+      fetch(dataUrl).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (d) {
+        var p = d && d.price;
+        if (!p || !Array.isArray(p.values) || !p.step) return;
+        var now = Date.now(), today = dayFmt.format(now), points = [];
+        p.values.forEach(function (v, i) {
+          var t = (p.start + i * p.step) * 1000;
+          if (typeof v === 'number' && dayFmt.format(t) === today) points.push({ t: t, v: v });
+        });
+        if (points.length < 8) return;
+        var current = points.filter(function (q) { return now >= q.t && now < q.t + p.step * 1000; })[0];
+        var low = points.reduce(function (a, b) { return b.v < a.v ? b : a; });
+        var max = Math.max.apply(null, points.map(function (q) { return q.v; }));
+        var min = Math.min(0, low.v);
+        var svg = strip.querySelector('svg');
+        var w = 240, h = 44, bw = w / points.length, ns = 'http://www.w3.org/2000/svg';
+        svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        points.forEach(function (q, i) {
+          var r = document.createElementNS(ns, 'rect');
+          var top = h - ((Math.max(0, q.v) - min) / (max - min || 1)) * h;
+          r.setAttribute('x', (i * bw).toFixed(2));
+          r.setAttribute('width', Math.max(1, bw - 0.6).toFixed(2));
+          r.setAttribute('y', top.toFixed(2));
+          r.setAttribute('height', Math.max(1, h - top).toFixed(2));
+          if (q === current) r.setAttribute('class', 'now');
+          else if (q === low) r.setAttribute('class', 'low');
+          svg.appendChild(r);
+        });
+        strip.querySelector('.strom-now').textContent = current ? ct(current.v) + ' ct/kWh' : '–';
+        strip.querySelector('.strom-low').textContent = ct(low.v) + ' ct/kWh at ' + clockFmt.format(low.t);
+        strip.hidden = false;
+      }).catch(function () { /* leave the strip hidden */ });
+    };
+    if ('IntersectionObserver' in window) {
+      var seen = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { seen.disconnect(); loadStrom(); }
+      }, { rootMargin: '200px' });
+      seen.observe(strip.parentNode);
+    } else {
+      loadStrom();
+    }
+  }
 })();
