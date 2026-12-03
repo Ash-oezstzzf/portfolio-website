@@ -38,3 +38,4 @@ The website is in its own local folder. GitHub repository creation and linking a
 
 - Removed the cobol2java card, its card-only styles and its mentions in the page title, description and README. The page now presents PeopleDesk and Taskflow.
 - Checked at 1440px and 390px widths: two cards, no horizontal overflow.
+- Removed COBOL from the technology summary (eyebrow, hero text, footer, page description) so the profile leads with Angular, TypeScript, Java and Spring Boot.
