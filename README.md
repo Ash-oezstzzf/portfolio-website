@@ -1,10 +1,12 @@
 # Software Portfolio Website
 
-Responsive, static portfolio page for an Angular and Java developer. It presents the two live full-stack demos (PeopleDesk and Taskflow, with real screenshots in `images/`), and links to their GitHub repositories.
+Responsive, static portfolio page for an Angular and Java developer. It presents three live apps (Abfahrt, PeopleDesk and Taskflow) and links to their GitHub repositories.
+
+Interactive parts, all in plain JavaScript (`script.js`) as progressive enhancement: a light/dark theme toggle, a stack explorer (accessible tabs with real code from the projects), project filters, count-up numbers and reveal-on-scroll (both off with reduced motion), and a live Swiss departure board that asks transport.opendata.ch for data only after the visitor clicks.
 
 ## Preview
 
-Open `index.html` directly in a browser or serve this folder with any static web server. The page has no build step and does not collect form data.
+Open `index.html` directly in a browser or serve this folder with any static web server. The page has no build step, uses no cookies and does not collect form data.
 
 ## Publishing
 
