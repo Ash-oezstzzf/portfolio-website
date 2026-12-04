@@ -89,6 +89,52 @@
     revealTargets.forEach(function (el) { observer.observe(el); });
   }
 
+  // ---- Parallax ------------------------------------------------------------
+  // Glow layers drift at different speeds, the hero copy and code window separate slightly, and
+  // screenshots slide inside their frames. Transforms only, batched into one frame per scroll.
+  // Off when the visitor prefers reduced motion.
+  if (!reduceMotion) {
+    var layers = Array.prototype.slice.call(document.querySelectorAll('.backdrop [data-depth]'));
+    var heroCopy = document.querySelector('.hero-copy');
+    var heroCode = document.querySelector('.hero .explorer');
+    var shots = Array.prototype.slice.call(document.querySelectorAll('.project-visual.shot img'));
+    var twoColumnHero = window.matchMedia('(min-width: 1051px)');
+    var ticking = false;
+    function parallax() {
+      ticking = false;
+      var y = window.scrollY, vh = window.innerHeight;
+      layers.forEach(function (layer) {
+        layer.style.transform = 'translate3d(0,' + (y * Number(layer.dataset.depth)).toFixed(1) + 'px,0)';
+      });
+      // Only when the hero is two columns: stacked, the copy would slide into the code window.
+      if (y < vh * 1.2 && twoColumnHero.matches) {
+        if (heroCopy) heroCopy.style.transform = 'translate3d(0,' + (y * 0.14).toFixed(1) + 'px,0)';
+        if (heroCode) heroCode.style.transform = 'translate3d(0,' + (y * -0.05).toFixed(1) + 'px,0)';
+      }
+      shots.forEach(function (img) {
+        var frame = img.parentElement.getBoundingClientRect();
+        if (frame.bottom < 0 || frame.top > vh) return;
+        var extra = frame.height * 0.12;
+        var progress = (frame.top + frame.height / 2) / (vh + frame.height);
+        var shift = -extra * Math.min(1, Math.max(0, 1 - progress));
+        img.style.setProperty('--shift', shift.toFixed(1) + 'px');
+      });
+    }
+    function requestParallax() {
+      if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
+    }
+    window.addEventListener('scroll', requestParallax, { passive: true });
+    window.addEventListener('resize', function () {
+      if (!twoColumnHero.matches) {
+        if (heroCopy) heroCopy.style.transform = '';
+        if (heroCode) heroCode.style.transform = '';
+      }
+      requestParallax();
+    });
+    root.classList.add('parallax-ready');
+    parallax();
+  }
+
   // ---- Live Swiss departures (loads only after a click) -------------------
   var API = 'https://transport.opendata.ch/v1/stationboard';
   var loadButton = document.getElementById('live-load');
