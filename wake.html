@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Starting the live demo</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  :root {
+    --paper: #f6f7f4; --card: #ffffff; --ink: #18211f; --ink-soft: #4f5d56; --line: #e1e7e0;
+    --accent: #3f6b30; --bar: #3f6b30; --track: #e6ece4;
+    --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --serif: Georgia, 'Times New Roman', serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #0f1714; --card: #17211d; --ink: #e7eee8; --ink-soft: #a9b8af; --line: #2a3832;
+            --accent: #c0f477; --bar: #c0f477; --track: #26332d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem;
+         background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--sans); }
+  main { width: min(34rem, 100%); background: var(--card); border: 1px solid var(--line);
+         border-radius: 18px; padding: clamp(1.5rem, 5vw, 2.5rem); box-shadow: 0 14px 40px rgba(30, 53, 34, 0.08); }
+  .kicker { margin: 0 0 .4rem; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  h1 { margin: 0 0 .75rem; font: 600 clamp(1.5rem, 4vw, 1.9rem)/1.2 var(--serif); }
+  p { margin: 0 0 1rem; color: var(--ink-soft); }
+  .track { height: 10px; border-radius: 999px; background: var(--track); overflow: hidden; margin: 1.5rem 0 .6rem; }
+  .fill { height: 100%; width: 0%; border-radius: inherit; background: var(--bar); transition: width .9s linear; }
+  .status { display: flex; justify-content: space-between; gap: 1rem; font-size: .9rem; color: var(--ink-soft); margin: 0 0 1.5rem; }
+  .links { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; font-size: .95rem; }
+  a { color: var(--accent); font-weight: 600; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .slow { display: none; }
+  .is-slow .slow { display: block; }
+  @media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+  @media (forced-colors: active) { .fill { background: Highlight; } .track { border: 1px solid CanvasText; } }
+</style>
+</head>
+<body>
+<main id="main">
+  <p class="kicker" id="kicker">Live demo</p>
+  <h1 id="title">Starting the live demo</h1>
+  <p>This demo runs on a free server that goes to sleep when nobody is using it. It's waking up now, which usually takes <strong>30 to 60 seconds</strong>. You'll be taken to the app automatically.</p>
+  <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+  <p class="status"><span id="state" role="status">Waking up the server…</span><span id="elapsed" aria-hidden="true">0 s</span></p>
+  <p class="slow">This is taking longer than usual. You can keep waiting, or try opening the app directly.</p>
+  <p class="links">
+    <a id="open" href="https://ash-oezstzzf.github.io/portfolio-website/">Open the app now</a>
+    <a id="code" href="https://github.com/Ash-oezstzzf">Code on GitHub</a>
+    <a href="./#work">Back to the portfolio</a>
+  </p>
+  <noscript><p>JavaScript is off, so this page can't check the server. Use "Open the app now"; the first load may take up to a minute.</p></noscript>
+</main>
+<script>
+(function () {
+  // Only these two apps can be opened from here (no open redirect).
+  var APPS = {
+    taskflow: { name: 'Taskflow', url: 'https://taskflow-demo-8zfa.onrender.com/',
+                code: 'https://github.com/Ash-oezstzzf/task-management-app' },
+    peopledesk: { name: 'PeopleDesk', url: 'https://employee-directory-demo-6f32.onrender.com/',
+                  code: 'https://github.com/Ash-oezstzzf/employee-management-api' }
+  };
+  var key = new URLSearchParams(location.search).get('app');
+  var app = APPS[key];
+  if (!app) { location.replace('./#work'); return; }
+
+  document.title = 'Starting ' + app.name + ' – live demo';
+  document.getElementById('kicker').textContent = app.name + ' · live demo';
+  document.getElementById('title').textContent = 'Starting ' + app.name;
+  document.getElementById('open').href = app.url;
+  document.getElementById('code').href = app.code;
+
+  var fill = document.getElementById('fill');
+  var state = document.getElementById('state');
+  var elapsedEl = document.getElementById('elapsed');
+  var start = Date.now();
+  var done = false;
+
+  // The app's favicon only loads once Spring Boot answers. While the server sleeps,
+  // Render answers with its own HTML loading page, which is not an image, so the load fails.
+  function probe() {
+    if (done) return;
+    var img = new Image();
+    var timer = setTimeout(function () { img.src = ''; retry(); }, 15000);
+    img.onload = function () { clearTimeout(timer); ready(); };
+    img.onerror = function () { clearTimeout(timer); retry(); };
+    img.src = app.url + 'favicon.svg?wake=' + Date.now();
+  }
+  function retry() { if (!done) setTimeout(probe, 3000); }
+
+  function ready() {
+    done = true;
+    fill.style.width = '100%';
+    state.textContent = app.name + ' is ready. Opening it…';
+    // Fast path: if the server was already awake, go straight there.
+    setTimeout(function () { location.replace(app.url); }, Date.now() - start < 1500 ? 0 : 600);
+  }
+
+  // Progress is an estimate: it eases towards 95% over about a minute and never claims 100% early.
+  setInterval(function () {
+    if (done) return;
+    var s = Math.round((Date.now() - start) / 1000);
+    elapsedEl.textContent = s + ' s';
+    fill.style.width = (95 * (1 - Math.exp(-s / 30))).toFixed(1) + '%';
+    if (s === 20) state.textContent = 'Still waking up. The server is starting Java and connecting to the database…';
+    if (s === 90) { document.getElementById('main').classList.add('is-slow'); state.textContent = 'Taking longer than usual…'; }
+  }, 1000);
+
+  probe();
+})();
+</script>
+</body>
+</html>

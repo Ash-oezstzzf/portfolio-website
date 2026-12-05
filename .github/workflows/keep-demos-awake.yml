@@ -1,0 +1,59 @@
+# Keeps the two Render demos (Taskflow, PeopleDesk) awake during the day, so visitors don't wait.
+#
+# Render's free plan gives 750 instance hours a month for the whole workspace, and a free
+# service sleeps after 15 minutes without traffic. Keeping both demos awake all the time would
+# need about 1,490 hours, so we only ping inside a fixed daily window:
+#
+#   05:30-15:30 UTC  =  11:00-21:00 India  =  06:30-16:30 Central Europe (winter)
+#
+# Budget: (10 h window + 15 min until sleep) x 31 days x 2 services = 635.5 h,
+# leaving about 114 h for visitors outside the window.
+#
+# The window ends at a fixed clock time, so a late cron start can only shorten it, never
+# lengthen it. Two jobs, because a GitHub-hosted job may run at most 6 hours.
+name: Keep demos awake
+
+on:
+  schedule:
+    - cron: '0 5 * * *'    # morning part: pings 05:30-10:45 UTC
+    - cron: '0 10 * * *'   # afternoon part: pings 10:30-15:30 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: keep-demos-awake-${{ github.event.schedule || 'manual' }}
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Ping both demos every 10 minutes inside the window
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          set -u
+          today=$(date -u +%F)
+          if [ "$SCHEDULE" = '0 5 * * *' ]; then
+            from="$today 05:30"; until="$today 10:45"
+          elif [ "$SCHEDULE" = '0 10 * * *' ]; then
+            from="$today 10:30"; until="$today 15:30"
+          else
+            # Manual run: one round of pings, nothing more.
+            from=$(date -u '+%F %H:%M'); until=$(date -u -d '+1 minute' '+%F %H:%M')
+          fi
+          start=$(date -u -d "$from" +%s); end=$(date -u -d "$until" +%s)
+          now=$(date -u +%s)
+          if [ "$now" -lt "$start" ]; then sleep $((start - now)); fi
+          while [ "$(date -u +%s)" -lt "$end" ]; do
+            for url in https://taskflow-demo-8zfa.onrender.com/actuator/health \
+                       https://employee-directory-demo-6f32.onrender.com/actuator/health; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 120 "$url" || echo 000)
+              echo "$(date -u +%H:%M) $code $url"
+            done
+            # Stop early rather than ping past the end of the window.
+            [ $(( $(date -u +%s) + 600 )) -lt "$end" ] || break
+            sleep 600
+          done
