@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111b19">
-  <meta name="description" content="Angular frontend developer with Java and Spring Boot: five live apps, including real-time Swiss departures, an electricity price dashboard and a peer-to-peer team board.">
+  <meta name="description" content="Angular frontend developer with Java and Spring Boot: six live apps, including real-time Swiss departures, an electricity price dashboard, a peer-to-peer team board and an offline Android pantry app.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>Angular and Java Developer Portfolio | Abfahrt, Stromblick, Pinwall, PeopleDesk, Taskflow</title>
+  <title>Angular and Java Developer Portfolio | Abfahrt, Stromblick, Pinwall, PeopleDesk, Taskflow, Shelf</title>
   <script>
     // Apply the saved or system theme before the first paint, so the page never flashes the wrong colours.
     (function () {
@@ -123,7 +123,7 @@
       </section>
 
       <section class="stats" aria-label="In numbers">
-        <div><b data-count="5">5</b><span>live apps you can try</span></div>
+        <div><b data-count="6">6</b><span>live apps you can try</span></div>
         <div><b data-count="6">6</b><span>interface languages</span></div>
         <div><b data-count="100" data-suffix="+">100+</b><span>automated tests</span></div>
         <div><b>AA</b><span>WCAG 2.1 accessibility</span></div>
@@ -131,7 +131,7 @@
 
       <section class="work-section" id="work">
         <div class="section-heading">
-          <div><p class="eyebrow">SELECTED WORK <span class="lime">/ 01—05</span></p><h2>Live apps.<br><em>Production habits.</em></h2></div>
+          <div><p class="eyebrow">SELECTED WORK <span class="lime">/ 01—06</span></p><h2>Live apps.<br><em>Production habits.</em></h2></div>
           <p class="section-note">Every project runs live, is accessible, and is checked on every push by automated tests.</p>
         </div>
 
@@ -141,6 +141,7 @@
           <button type="button" class="filter" data-filter="spring" aria-pressed="false">Spring Boot</button>
           <button type="button" class="filter" data-filter="realtime" aria-pressed="false">Real-time</button>
           <button type="button" class="filter" data-filter="data" aria-pressed="false">Data &amp; charts</button>
+          <button type="button" class="filter" data-filter="mobile" aria-pressed="false">Mobile</button>
           <button type="button" class="filter" data-filter="security" aria-pressed="false">Security</button>
         </div>
         <p class="sr-only" role="status" id="filter-status"></p>
@@ -225,6 +226,17 @@
             <div class="card-top"><span class="project-number">05 / FULL STACK</span><span class="card-arrow" aria-hidden="true">↗</span></div>
             <div class="project-visual shot"><img src="images/taskflow.webp" width="960" height="600" loading="lazy" alt="Taskflow board with open, in progress and completed counts and three columns of task cards"></div>
             <div class="project-body"><p class="project-kicker">TASKFLOW · TEAM TASK BOARD</p><h3>Give a small team shared clarity.</h3><p>A three-column task board with priorities, due dates, search and one-click moves. A signal store, functional guards and interceptor, and dialogs that manage focus, on a Spring Boot 4 API.</p><div class="tags"><span>Angular 22</span><span>Signal store</span><span>Playwright</span><span>Spring Security</span><span>6 languages</span><span>WCAG 2.1 AA</span></div><div class="card-bottom"><span class="demo-label">LIVE DEMO</span><span class="card-links"><a class="repo-link" href="wake.html?app=taskflow" target="_blank" rel="noopener noreferrer">Open the app <span aria-hidden="true">↗</span></a><a class="repo-link" href="https://github.com/Ash-oezstzzf/task-management-app" target="_blank" rel="noopener noreferrer">Code on GitHub <span aria-hidden="true">↗</span></a></span></div></div>
+          </article>
+          <article class="project-card featured-card featured-shot" data-tags="angular mobile data">
+            <div class="featured-copy">
+              <div class="card-top"><span class="project-number">06 / MOBILE · OFFLINE · ANDROID</span><span class="new-badge">NEW</span></div>
+              <p class="project-kicker">SHELF · PANTRY &amp; EXPIRY TRACKER</p>
+              <h3>Use it before it goes off.</h3>
+              <p>An Android app, also live on the web, that lists your food by what expires first. Scan a barcode with the camera and the product comes from Open Food Facts, or type it in. Local reminders 3 days and 1 day before, a used-versus-wasted chart, and everything stored on the phone in IndexedDB: no account, works offline. One Ionic and Angular codebase; CI tests it and attaches a signed APK to every release.</p>
+              <div class="tags"><span>Ionic 9</span><span>Angular 22 zoneless</span><span>Capacitor · Android</span><span>IndexedDB · offline</span><span>ZXing barcode scan</span><span>Playwright + axe</span></div>
+              <div class="card-bottom"><span class="demo-label">LIVE APP</span><span class="card-links"><a class="repo-link" href="https://ash-oezstzzf.github.io/shelf/" target="_blank" rel="noopener noreferrer">Open the app <span aria-hidden="true">↗</span></a><a class="repo-link" href="https://github.com/Ash-oezstzzf/shelf/releases/latest" target="_blank" rel="noopener noreferrer">Android APK <span aria-hidden="true">↗</span></a><a class="repo-link" href="https://github.com/Ash-oezstzzf/shelf" target="_blank" rel="noopener noreferrer">Code on GitHub <span aria-hidden="true">↗</span></a></span></div>
+            </div>
+            <div class="project-visual shot"><img src="images/shelf.webp" width="960" height="600" loading="lazy" alt="Shelf on three phones: the stats page with a used versus wasted bar chart, the pantry list grouped into expired, use soon and later with coloured expiry badges, and the same list in the dark theme"></div>
           </article>
         </div>
         <p class="github-status"><span class="status-dot"></span> PeopleDesk and Taskflow run on a free tier: the first visit after a quiet spell can take up to a minute while the server wakes up. Sign up with any made-up email to try them.</p>
