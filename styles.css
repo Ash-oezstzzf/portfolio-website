@@ -109,7 +109,7 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; 
 .dots i:nth-child(3) { background: #66b55a; }
 .explorer-head h2 { font: 600 14px var(--sans); color: #fff; }
 .explorer-hint { margin-left: auto; font: 12px var(--mono); color: #93a89b; }
-.explorer-tabs { display: flex; gap: 6px; padding: 14px 18px 0; }
+.explorer-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 18px 0; }
 .explorer-tabs button { font: 600 14px var(--sans); color: #b8c9be; background: transparent; border: 1px solid #2b3d35; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
 .explorer-tabs button:hover { color: #fff; border-color: #4b6a59; }
 .explorer-tabs button[aria-selected='true'] { background: var(--lime); border-color: var(--lime); color: #17301f; }
@@ -196,7 +196,7 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; 
 .live-status { margin: 12px 0 0; font-size: 13px; color: #a9b3c1; min-height: 1.2em; }
 
 /* Approach */
-.approach-section { border-top: 1px solid var(--line); padding: 80px 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; scroll-margin-top: 12px; }
+.approach-section { border-top: 1px solid var(--line); padding: 80px 0; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 64px; scroll-margin-top: 12px; }
 .approach-title > p:last-child { max-width: 24rem; color: var(--ink-soft); font-size: 16px; line-height: 1.7; margin-top: 18px; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px 18px 72px; position: relative; transition: border-color 0.2s ease, transform 0.2s ease; }
@@ -223,7 +223,7 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; 
 .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
 
 footer { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--ink-faint); font-size: 14px; }
-footer > a:last-child, .footer-links a { color: var(--ink-soft); text-decoration: none; }
+footer > a:last-child, .footer-links a { display: inline-block; padding-block: 2px; color: var(--ink-soft); text-decoration: none; } /* 24px tall to tap (WCAG 2.5.8) */
 .footer-links a:hover { text-decoration: underline; }
 
 /* Reveal on scroll (only when the script runs and motion is welcome) */
@@ -233,7 +233,7 @@ footer > a:last-child, .footer-links a { color: var(--ink-soft); text-decoration
 @media (max-width: 1050px) {
   .hero { grid-template-columns: 1fr; padding-top: 48px; }
   .featured-card { grid-template-columns: 1fr; }
-  .approach-section { grid-template-columns: 1fr; gap: 32px; }
+  .approach-section { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
 @media (max-width: 760px) {
   .topbar nav { display: none; }
@@ -337,4 +337,14 @@ body { position: relative; overflow-x: clip; }
   .topbar { top: 8px; height: 58px; }
   .page-shell { padding-top: 8px; }
   .stats { padding: 0 16px; }
+}
+
+/* Very narrow screens (a folded phone, or a phone zoomed to 200%): the step number sits above the
+   text instead of beside it, so the steps fit without pushing the page sideways. */
+@media (max-width: 320px) {
+  .live-board { padding: 16px; }
+  .live-head { flex-wrap: wrap; }
+  .live-head select, .live-placeholder .button { max-width: 100%; }
+  .steps li { padding: 64px 16px 16px; }
+  .step-number { left: 16px; top: 18px; }
 }
