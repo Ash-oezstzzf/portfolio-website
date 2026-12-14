@@ -9,7 +9,7 @@
   function showTheme() {
     var dark = root.dataset.theme === 'dark';
     toggle.setAttribute('aria-pressed', String(dark));
-    document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0f1714' : '#f6f7f4');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#120a22' : '#fff6ee');
   }
   toggle.addEventListener('click', function () {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -41,24 +41,147 @@
     });
   });
 
-  // ---- Project filter ------------------------------------------------------
+  // ---- Project carousel and filter ------------------------------------------
+  // The cards sit in one horizontal track. To loop forever without copying cards (copies would
+  // repeat ids and the live board), the track moves the first card to the end (or the last card to
+  // the front) and shifts the scroll position by the same width, so nothing seems to move.
+  var track = document.querySelector('.project-grid');
+  var cards = Array.prototype.slice.call(track.querySelectorAll('.project-card'));
+  var controls = document.querySelector('.carousel-controls');
+  var pauseButton = controls.querySelector('[data-carousel="pause"]');
   var filters = Array.prototype.slice.call(document.querySelectorAll('.filter'));
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
   var filterStatus = document.getElementById('filter-status');
+  var AUTOPLAY_MS = 6000;
+  var userPaused = reduceMotion, hovering = false, focusInside = false, onScreen = false, autoTimer = null;
+
+  // Visible cards in their current order on the page (the loop reorders them).
+  function shown() { return Array.prototype.filter.call(track.children, function (c) { return !c.hidden; }); }
+  function gap() { return parseFloat(getComputedStyle(track).columnGap) || 0; }
+  function stepWidth() { var c = shown()[0]; return c ? c.offsetWidth + gap() : track.clientWidth; }
+  // Looping needs room for one card parked off each edge; with one or two cards it just scrolls.
+  function canLoop() { return shown().length > 2 && track.scrollWidth >= track.clientWidth + stepWidth() - 2; }
+  function canScroll() { return track.scrollWidth > track.clientWidth + 4; }
+  function jump(left) {
+    // An instant move with snapping off, so the browser does not pull it back to a snap point.
+    track.classList.add('no-snap');
+    track.scrollLeft = left;
+    void track.offsetWidth;
+    track.classList.remove('no-snap');
+  }
+  // Only cards that are fully out of view are moved, so nothing visible ever jumps.
+  function firstToEnd() {
+    var first = shown()[0], box = track.getBoundingClientRect();
+    if (first.getBoundingClientRect().right > box.left + 1) return false;
+    var width = first.offsetWidth + gap(), left = track.scrollLeft;
+    track.appendChild(first);
+    jump(left - width);
+    return true;
+  }
+  function lastToFront() {
+    var list = shown(), last = list[list.length - 1], box = track.getBoundingClientRect();
+    if (last.getBoundingClientRect().left < box.right - 1) return false;
+    var width = last.offsetWidth + gap(), left = track.scrollLeft;
+    track.insertBefore(last, track.firstElementChild);
+    jump(left + width);
+    return true;
+  }
+  // Make room for the next move before scrolling: a card after the target (or before it).
+  function roomAhead(step) {
+    var guard = cards.length;
+    while (guard-- > 0 && track.scrollLeft + step + track.clientWidth > track.scrollWidth - 1 && firstToEnd()) {}
+  }
+  function roomBehind(step) {
+    var guard = cards.length;
+    while (guard-- > 0 && track.scrollLeft - step < -1 && lastToFront()) {}
+  }
+  function go(direction) {
+    if (!canScroll()) return;
+    var step = stepWidth();
+    if (canLoop()) { if (direction > 0) roomAhead(step); else roomBehind(step); }
+    track.scrollBy({ left: direction * step, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  // Swiping or trackpad scrolling keeps going too: once the scroll settles, cards are moved so
+  // there is always one more on each side. Never while focus is inside the track: moving the
+  // focused card would drop keyboard focus.
+  var settleTimer = null;
+  function settle() {
+    if (!canLoop() || focusInside) return;
+    var step = stepWidth();
+    roomAhead(step);
+    roomBehind(step);
+  }
+  track.addEventListener('scroll', function () { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 160); }, { passive: true });
+
+  // Slow autoplay. It waits while the pointer or keyboard focus is on the carousel, while it is
+  // off screen or the tab is hidden, and stops for good with the pause button. Off by default for
+  // visitors who ask for reduced motion.
+  function autoplayAllowed() { return !userPaused && !hovering && !focusInside && onScreen && !document.hidden && canLoop(); }
+  function schedule() {
+    clearTimeout(autoTimer);
+    if (autoplayAllowed()) autoTimer = setTimeout(function () { go(1); schedule(); }, AUTOPLAY_MS);
+  }
+  function showPause() { pauseButton.setAttribute('aria-pressed', String(userPaused)); }
+
+  controls.addEventListener('click', function (e) {
+    var button = e.target.closest('[data-carousel]');
+    if (!button) return;
+    var action = button.dataset.carousel;
+    if (action === 'pause') { userPaused = !userPaused; showPause(); }
+    else go(action === 'next' ? 1 : -1);
+    schedule();
+  });
+  [track, controls].forEach(function (el) {
+    el.addEventListener('pointerenter', function () { hovering = true; schedule(); });
+    el.addEventListener('pointerleave', function () { hovering = false; schedule(); });
+  });
+  track.addEventListener('focusin', function () { focusInside = true; schedule(); });
+  track.addEventListener('focusout', function (e) { if (!track.contains(e.relatedTarget)) { focusInside = false; schedule(); } });
+  document.addEventListener('visibilitychange', schedule);
+  if ('IntersectionObserver' in window) {
+    // On screen means it crosses the middle half of the window (slides can be taller than a phone).
+    new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; schedule(); }, { rootMargin: '-25% 0px -25% 0px' }).observe(track);
+  } else {
+    onScreen = true;
+  }
+
+  // Start on the first project with the last one parked just off the left edge, so a swipe
+  // backwards from the start also loops.
+  function rewind() {
+    jump(0);
+    if (canLoop()) roomBehind(stepWidth());
+  }
+  function refreshControls() {
+    track.classList.toggle('few', shown().length <= 2);
+    controls.hidden = false;
+    controls.querySelectorAll('[data-carousel="prev"], [data-carousel="next"]').forEach(function (b) { b.disabled = !canScroll(); });
+    pauseButton.disabled = !canLoop();
+    schedule();
+  }
+  window.addEventListener('resize', function () { clearTimeout(settleTimer); settleTimer = setTimeout(refreshControls, 200); });
+
   filters.forEach(function (button) {
     button.addEventListener('click', function () {
       var tag = button.dataset.filter;
       filters.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
-      var shown = 0;
+      var count = 0;
       cards.forEach(function (card) {
         var match = tag === 'all' || card.dataset.tags.split(' ').indexOf(tag) >= 0;
         // Hidden rather than faded: faded text would fail contrast, and screen readers skip hidden cards.
         card.hidden = !match;
-        if (match) shown++;
+        if (match) count++;
+        track.appendChild(card); // back to the original order, starting from the first project
       });
-      filterStatus.textContent = tag === 'all' ? 'Showing all projects.' : shown + ' of ' + cards.length + ' projects use ' + button.textContent + '.';
+      track.classList.toggle('few', count <= 2);
+      rewind();
+      refreshControls();
+      filterStatus.textContent = tag === 'all' ? 'Showing all projects.' : count + ' of ' + cards.length + ' projects use ' + button.textContent + '.';
     });
   });
+  showPause();
+  track.classList.toggle('few', shown().length <= 2);
+  rewind();
+  refreshControls();
 
   // ---- Count-up numbers ----------------------------------------------------
   function countUp(el) {
@@ -75,7 +198,7 @@
   }
 
   // ---- Reveal on scroll ----------------------------------------------------
-  var revealTargets = document.querySelectorAll('.stats > div, .section-heading, .filters, .project-card, .approach-title, .steps li, .contact-section');
+  var revealTargets = document.querySelectorAll('.stats > div, .section-heading, .carousel-bar, .project-grid, .approach-title, .steps li, .contact-section');
   if ('IntersectionObserver' in window && !reduceMotion) {
     root.classList.add('reveal-ready');
     var observer = new IntersectionObserver(function (entries) {
