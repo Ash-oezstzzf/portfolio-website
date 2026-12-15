@@ -254,6 +254,7 @@ footer > a:last-child, .footer-links a { display: inline-block; padding-block: 2
   .top-cta { display: none; }
   .explorer-panel { min-height: 0; }
   .explorer pre { font-size: 12px; }
+  .explorer-tabs button { padding: 8px 12px; }
   .stats > div { padding: 20px 12px; }
   .live-table td, .live-table th { padding-left: 4px; padding-right: 4px; }
 }

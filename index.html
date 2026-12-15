@@ -81,6 +81,7 @@
             <button role="tab" id="tab-api" aria-controls="panel-api" aria-selected="false" tabindex="-1">API</button>
             <button role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1">Data</button>
             <button role="tab" id="tab-tests" aria-controls="panel-tests" aria-selected="false" tabindex="-1">Tests</button>
+            <button role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" tabindex="-1">AI</button>
           </div>
 
           <div class="explorer-panel" role="tabpanel" id="panel-ui" aria-labelledby="tab-ui" tabindex="0">
@@ -130,6 +131,19 @@
   <span class="f">expect</span>(p.lat).<span class="f">toBeCloseTo</span>(<span class="n">47.05</span>, <span class="n">6</span>);
 });</code></pre>
             <p class="panel-note">Vitest, Playwright end-to-end, axe accessibility and ZAP security checks in CI.</p>
+          </div>
+
+          <div class="explorer-panel" role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" tabindex="0" hidden>
+            <p class="panel-title">A router that can say no</p>
+            <pre tabindex="0"><code><span class="c">// Pinwall · agents.ts</span>
+<span class="k">export type</span> Route = <span class="s">'group'</span> | <span class="s">'summarise'</span> | <span class="s">'actions'</span> | <span class="s">'none'</span>;
+
+<span class="k">const</span> ROUTER_SCHEMA: Schema = {
+  type: <span class="s">'object'</span>,
+  properties: {
+    route: { type: <span class="s">'string'</span>, enum: ROUTES },
+    reason: { type: <span class="s">'string'</span>, maxLength: <span class="n">200</span> },</code></pre>
+            <p class="panel-note">Deletes and off-topic asks get <code>none</code>, notes go in as data, injection evals run in CI.</p>
           </div>
         </section>
       </section>
