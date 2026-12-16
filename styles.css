@@ -443,29 +443,33 @@ body { position: relative; overflow-x: clip; }
 .carousel-button .icon-play, .carousel-button[aria-pressed='true'] .icon-pause { display: none; }
 .carousel-button[aria-pressed='true'] .icon-play { display: inline; letter-spacing: 0; }
 
-.project-grid { --peek: max(14%, calc((100% - 940px) / 2)); display: flex; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+.project-grid { --peek: max(27%, calc((100% - 620px) / 2)); --side: 0.5; display: flex; align-items: center; gap: 24px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
   /* The side padding is what lets the first and last project sit in the centre too. Cards fill the
      content box, so a centred card leaves exactly the padding width free on each side for its neighbours. */
   padding: 8px var(--peek) 22px; margin: -8px 0 0; scrollbar-width: none; }
 .project-grid::-webkit-scrollbar { display: none; }
 .project-grid.no-snap { scroll-snap-type: none; }
-.project-grid > .project-card { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; transition: transform 0.35s ease, box-shadow 0.35s ease; }
-/* The neighbours sit back a little, so the middle one reads as the open page. */
-.project-grid.paged > .project-card:not(.is-current) { transform: scale(0.94); box-shadow: none; }
+.project-grid > .project-card { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease; }
+/* The neighbours shrink to half size and tuck in against the open project, so the previous, current
+   and next one are all in view. Scaling from the inner edge keeps the same gap on both sides.
+   Clicking a small one brings it to the middle at full size (script.js). */
+.project-grid.paged > .project-card:not(.is-current) { transform: scale(var(--side)); box-shadow: none; cursor: zoom-in; }
+.project-grid.paged > .project-card.before { transform-origin: right center; }
+.project-grid.paged > .project-card.after { transform-origin: left center; }
+.project-grid.paged > .project-card:not(.is-current) * { pointer-events: none; }
+.project-grid.paged > .project-card:not(.is-current):hover { box-shadow: 0 0 0 3px var(--accent); }
 @media (prefers-reduced-motion: reduce) { .project-grid > .project-card { transition: none; } }
-/* Every slide uses the two-column layout: words on the left, picture or live board on the right. */
-.project-grid > .project-card:not(.featured-card) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: 'top visual' 'body visual'; grid-template-rows: auto 1fr; }
+/* Every slide stacks: title, picture or live board, then the details. */
+.project-grid > .project-card.featured-card { grid-template-columns: 1fr; }
+.project-grid .featured-shot .project-visual.shot { min-height: 0; aspect-ratio: 16 / 10; }
+.project-grid > .project-card:not(.featured-card) { display: grid; grid-template-columns: 1fr; grid-template-areas: 'top' 'visual' 'body'; grid-template-rows: auto; }
 .project-grid > .project-card:not(.featured-card) > .card-top { grid-area: top; padding: 16px 26px 0; }
-.project-grid > .project-card:not(.featured-card) > .project-visual { grid-area: visual; aspect-ratio: auto; min-height: 340px; padding: 26px 26px 0; }
+.project-grid > .project-card:not(.featured-card) > .project-visual { grid-area: visual; min-height: 0; aspect-ratio: 16 / 10; padding: 26px 26px 0; }
 .project-grid > .project-card:not(.featured-card) > .project-body { grid-area: body; padding: 10px 26px 22px; display: flex; flex-direction: column; }
 .project-grid > .project-card:not(.featured-card) .card-bottom { margin-top: auto; }
-@media (max-width: 1050px) {
-  .project-grid > .project-card:not(.featured-card) { grid-template-columns: 1fr; grid-template-areas: 'top' 'visual' 'body'; grid-template-rows: auto; }
-  .project-grid > .project-card:not(.featured-card) > .project-visual { min-height: 0; aspect-ratio: 16 / 10; }
-  .project-grid { align-items: flex-start; }
-}
 @media (max-width: 760px) {
-  .project-grid { --peek: 8%; gap: 10px; }
+  /* Phones have no room for half-size neighbours beside the open project: they just peek in. */
+  .project-grid { --peek: 8%; --side: 0.9; gap: 10px; }
   .carousel-bar { flex-direction: column; align-items: flex-start; }
 }
 @media (forced-colors: active) { .carousel-button { border: 1px solid ButtonText; } }

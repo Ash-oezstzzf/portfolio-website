@@ -74,9 +74,27 @@
   function markCurrent() {
     markFrame = 0;
     var open = current();
-    track.classList.toggle('paged', shown().length > 2);
-    cards.forEach(function (card) { card.classList.toggle('is-current', card === open); });
+    var list = shown(), at = list.indexOf(open);
+    track.classList.toggle('paged', list.length > 2);
+    list.forEach(function (card, i) {
+      card.classList.toggle('is-current', i === at);
+      card.classList.toggle('before', i < at);
+      card.classList.toggle('after', i > at);
+    });
   }
+  // Clicking a small neighbour brings it to the middle at full size instead of following its links.
+  track.addEventListener('click', function (e) {
+    var card = e.target.closest('.project-card');
+    if (!card || !track.classList.contains('paged') || card.classList.contains('is-current')) return;
+    e.preventDefault();
+    go(card.classList.contains('after') ? 1 : -1);
+    schedule();
+  });
+  // Tabbing into a small neighbour brings it to the middle too, so focus is never on a half-size card.
+  track.addEventListener('focusin', function (e) {
+    var card = e.target.closest('.project-card');
+    if (card && track.classList.contains('paged') && !card.classList.contains('is-current')) go(card.classList.contains('after') ? 1 : -1);
+  });
   track.addEventListener('scroll', function () { if (!markFrame) markFrame = requestAnimationFrame(markCurrent); }, { passive: true });
   function canScroll() { return track.scrollWidth > track.clientWidth + 4; }
   function jump(left) {
