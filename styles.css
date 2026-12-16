@@ -430,7 +430,8 @@ body { position: relative; overflow-x: clip; }
 }
 
 /* ---- Project carousel ------------------------------------------------------------------------
-   One wide slide at a time with the next one peeking in. Without the script it is a plain
+   Like pages: the current project in the middle, the previous and next ones peeking in at each
+   side, and every scroll or swipe snaps a project to the centre. Without the script it is a plain
    horizontal scroller; script.js makes it loop forever, adds the arrows and the slow autoplay. */
 .carousel-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 18px; }
 .carousel-bar .filters { margin-bottom: 0; }
@@ -442,11 +443,16 @@ body { position: relative; overflow-x: clip; }
 .carousel-button .icon-play, .carousel-button[aria-pressed='true'] .icon-pause { display: none; }
 .carousel-button[aria-pressed='true'] .icon-play { display: inline; letter-spacing: 0; }
 
-.project-grid { display: flex; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 2px;
-  padding: 8px 2px 22px; margin: -8px -2px 0; scrollbar-width: none; }
+.project-grid { --peek: max(14%, calc((100% - 940px) / 2)); display: flex; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  /* The side padding is what lets the first and last project sit in the centre too. Cards fill the
+     content box, so a centred card leaves exactly the padding width free on each side for its neighbours. */
+  padding: 8px var(--peek) 22px; margin: -8px 0 0; scrollbar-width: none; }
 .project-grid::-webkit-scrollbar { display: none; }
 .project-grid.no-snap { scroll-snap-type: none; }
-.project-grid > .project-card { flex: 0 0 min(980px, 88%); scroll-snap-align: start; }
+.project-grid > .project-card { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; transition: transform 0.35s ease, box-shadow 0.35s ease; }
+/* The neighbours sit back a little, so the middle one reads as the open page. */
+.project-grid.paged > .project-card:not(.is-current) { transform: scale(0.94); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .project-grid > .project-card { transition: none; } }
 /* Every slide uses the two-column layout: words on the left, picture or live board on the right. */
 .project-grid > .project-card:not(.featured-card) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: 'top visual' 'body visual'; grid-template-rows: auto 1fr; }
 .project-grid > .project-card:not(.featured-card) > .card-top { grid-area: top; padding: 16px 26px 0; }
@@ -459,11 +465,12 @@ body { position: relative; overflow-x: clip; }
   .project-grid { align-items: flex-start; }
 }
 @media (max-width: 760px) {
-  .project-grid > .project-card { flex-basis: 90%; }
+  .project-grid { --peek: 8%; gap: 10px; }
   .carousel-bar { flex-direction: column; align-items: flex-start; }
 }
 @media (forced-colors: active) { .carousel-button { border: 1px solid ButtonText; } }
 /* One or two matching projects: side by side on wide screens, no looping needed. */
+.project-grid.few { padding-inline: 2px; }
 @media (min-width: 761px) {
   .project-grid.few > .project-card { flex-basis: calc(50% - 10px); }
   .project-grid.few > .project-card.featured-card { grid-template-columns: 1fr; }

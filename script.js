@@ -58,8 +58,26 @@
   function shown() { return Array.prototype.filter.call(track.children, function (c) { return !c.hidden; }); }
   function gap() { return parseFloat(getComputedStyle(track).columnGap) || 0; }
   function stepWidth() { var c = shown()[0]; return c ? c.offsetWidth + gap() : track.clientWidth; }
-  // Looping needs room for one card parked off each edge; with one or two cards it just scrolls.
-  function canLoop() { return shown().length > 2 && track.scrollWidth >= track.clientWidth + stepWidth() - 2; }
+  // Looping needs a card parked fully off each edge besides the two peeking neighbours, so it
+  // needs four or more; with fewer it just scrolls and snaps.
+  function canLoop() { return shown().length > 3 && track.scrollWidth >= track.clientWidth + stepWidth() - 2; }
+  // The card nearest the middle is the open page; its neighbours are drawn a little smaller.
+  function current() {
+    var box = track.getBoundingClientRect(), mid = box.left + box.width / 2, best = null, bestDistance = Infinity;
+    shown().forEach(function (card) {
+      var r = card.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid);
+      if (d < bestDistance) { bestDistance = d; best = card; }
+    });
+    return best;
+  }
+  var markFrame = 0;
+  function markCurrent() {
+    markFrame = 0;
+    var open = current();
+    track.classList.toggle('paged', shown().length > 2);
+    cards.forEach(function (card) { card.classList.toggle('is-current', card === open); });
+  }
+  track.addEventListener('scroll', function () { if (!markFrame) markFrame = requestAnimationFrame(markCurrent); }, { passive: true });
   function canScroll() { return track.scrollWidth > track.clientWidth + 4; }
   function jump(left) {
     // An instant move with snapping off, so the browser does not pull it back to a snap point.
@@ -150,12 +168,14 @@
   function rewind() {
     jump(0);
     if (canLoop()) roomBehind(stepWidth());
+    markCurrent();
   }
   function refreshControls() {
     track.classList.toggle('few', shown().length <= 2);
     controls.hidden = false;
     controls.querySelectorAll('[data-carousel="prev"], [data-carousel="next"]').forEach(function (b) { b.disabled = !canScroll(); });
     pauseButton.disabled = !canLoop();
+    markCurrent();
     schedule();
   }
   window.addEventListener('resize', function () { clearTimeout(settleTimer); settleTimer = setTimeout(refreshControls, 200); });
