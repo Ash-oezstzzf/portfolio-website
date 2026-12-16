@@ -82,6 +82,30 @@
       card.classList.toggle('after', i > at);
     });
   }
+  // Scrolling the mouse wheel or trackpad over the carousel moves one project per gesture. It only
+  // takes over while the carousel covers the middle of the screen, and after the last project (or
+  // before the first, in the original order) the wheel scrolls the page again, so nobody gets stuck.
+  var wheelBusy = false, wheelStarted = 0, wheelQuiet = null;
+  track.addEventListener('wheel', function (e) {
+    if (!track.classList.contains('paged') || e.ctrlKey) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // sideways swipes already scroll natively
+    var box = track.getBoundingClientRect(), middle = window.innerHeight / 2;
+    if (box.top > middle || box.bottom < middle) return;
+    var list = cards.filter(function (c) { return !c.hidden; }), at = list.indexOf(current());
+    var direction = e.deltaY > 0 ? 1 : -1;
+    if ((direction > 0 && at === list.length - 1) || (direction < 0 && at === 0)) return;
+    e.preventDefault();
+    // A trackpad sends a burst of small events for one swipe: move once, then wait for the burst
+    // to end (and at least half a second) before the next move.
+    clearTimeout(wheelQuiet);
+    wheelQuiet = setTimeout(function () { if (Date.now() - wheelStarted > 450) wheelBusy = false; else wheelQuiet = setTimeout(function () { wheelBusy = false; }, 450); }, 160);
+    if (wheelBusy) return;
+    wheelBusy = true;
+    wheelStarted = Date.now();
+    go(direction);
+    schedule();
+  }, { passive: false });
+
   // Clicking a small neighbour brings it to the middle at full size instead of following its links.
   track.addEventListener('click', function (e) {
     var card = e.target.closest('.project-card');
