@@ -77,6 +77,7 @@
     var list = shown(), at = list.indexOf(open);
     track.classList.toggle('paged', list.length > 2);
     list.forEach(function (card, i) {
+      if (i !== at && card.classList.contains('expanded')) setExpanded(card, false);
       card.classList.toggle('is-current', i === at);
       card.classList.toggle('before', i < at);
       card.classList.toggle('after', i > at);
@@ -87,7 +88,8 @@
   // before the first, in the original order) the wheel scrolls the page again, so nobody gets stuck.
   var wheelBusy = false, wheelStarted = 0, wheelQuiet = null;
   track.addEventListener('wheel', function (e) {
-    if (!track.classList.contains('paged') || e.ctrlKey) return;
+    // An opened tile may be taller than the screen: the wheel scrolls the page to read it.
+    if (!track.classList.contains('paged') || e.ctrlKey || track.querySelector('.expanded')) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // sideways swipes already scroll natively
     var box = track.getBoundingClientRect(), middle = window.innerHeight / 2;
     if (box.top > middle || box.bottom < middle) return;
@@ -105,6 +107,29 @@
     go(direction);
     schedule();
   }, { passive: false });
+
+  // Every tile is the same height; "More details" opens the rest of the open project.
+  cards.forEach(function (card) {
+    var more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'more-button';
+    more.setAttribute('aria-expanded', 'false');
+    more.innerHTML = '<span>More details</span>';
+    more.addEventListener('click', function () { setExpanded(card, !card.classList.contains('expanded')); });
+    card.appendChild(more);
+    // Tabbing to a link hidden under the fade opens the tile, so focus is never out of sight.
+    card.addEventListener('focusin', function (e) {
+      if (e.target === more || card.classList.contains('expanded')) return;
+      if (e.target.getBoundingClientRect().bottom > more.getBoundingClientRect().top) setExpanded(card, true);
+    });
+  });
+  function setExpanded(card, open) {
+    var more = card.querySelector('.more-button');
+    card.classList.toggle('expanded', open);
+    more.setAttribute('aria-expanded', String(open));
+    more.firstChild.textContent = open ? 'Show less' : 'More details';
+    schedule();
+  }
 
   // Clicking a small neighbour brings it to the middle at full size instead of following its links.
   track.addEventListener('click', function (e) {
@@ -176,7 +201,7 @@
   // Slow autoplay. It waits while the pointer or keyboard focus is on the carousel, while it is
   // off screen or the tab is hidden, and stops for good with the pause button. Off by default for
   // visitors who ask for reduced motion.
-  function autoplayAllowed() { return !userPaused && !hovering && !focusInside && onScreen && !document.hidden && canLoop(); }
+  function autoplayAllowed() { return !userPaused && !hovering && !focusInside && onScreen && !document.hidden && canLoop() && !track.querySelector('.expanded'); }
   function schedule() {
     clearTimeout(autoTimer);
     if (autoplayAllowed()) autoTimer = setTimeout(function () { go(1); schedule(); }, AUTOPLAY_MS);

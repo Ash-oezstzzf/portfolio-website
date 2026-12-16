@@ -459,17 +459,34 @@ body { position: relative; overflow-x: clip; }
 .project-grid.paged > .project-card:not(.is-current) * { pointer-events: none; }
 .project-grid.paged > .project-card:not(.is-current):hover { box-shadow: 0 0 0 3px var(--accent); }
 @media (prefers-reduced-motion: reduce) { .project-grid > .project-card { transition: none; } }
-/* Every slide stacks: title, picture or live board, then the details. */
-.project-grid > .project-card.featured-card { grid-template-columns: 1fr; }
-.project-grid .featured-shot .project-visual.shot { min-height: 0; aspect-ratio: 16 / 10; }
-.project-grid > .project-card:not(.featured-card) { display: grid; grid-template-columns: 1fr; grid-template-areas: 'top' 'visual' 'body'; grid-template-rows: auto; }
-.project-grid > .project-card:not(.featured-card) > .card-top { grid-area: top; padding: 16px 26px 0; }
-.project-grid > .project-card:not(.featured-card) > .project-visual { grid-area: visual; min-height: 0; aspect-ratio: 16 / 10; padding: 26px 26px 0; }
-.project-grid > .project-card:not(.featured-card) > .project-body { grid-area: body; padding: 10px 26px 22px; display: flex; flex-direction: column; }
-.project-grid > .project-card:not(.featured-card) .card-bottom { margin-top: auto; }
+/* Every tile is the same size: picture or live demo first, then the title and the start of the
+   story, fading out above a "More details" button. The button opens the full text, tags and links
+   (script.js adds it). The open project can grow; the small ones beside it never do. */
+.project-grid { --tile-h: 560px; }
+.project-grid > .project-card { position: relative; display: flex; flex-direction: column; height: var(--tile-h); }
+.project-grid > .project-card.expanded { height: auto; min-height: var(--tile-h); }
+.project-grid > .project-card > .project-visual, .project-grid > .project-card > .live-board { order: -1; flex: none; }
+.project-grid .project-visual.shot { min-height: 0; aspect-ratio: 16 / 10; padding: 22px 22px 0; }
+.project-grid .live-board { min-height: 0; aspect-ratio: 16 / 10; padding: 18px 22px; overflow: hidden; }
+.project-grid .live-board .live-body { overflow: auto; }
+.project-grid.paged > .project-card.expanded .live-board { aspect-ratio: auto; }
+.project-grid > .project-card > .card-top { padding: 16px 22px 0; }
+.project-grid > .project-card > .project-body, .project-grid .featured-copy { padding: 6px 22px 22px; display: flex; flex-direction: column; }
+.project-grid .featured-copy > .card-top { padding: 16px 0 0; }
+.project-grid .card-bottom { margin-top: 16px; }
+.more-button { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; justify-content: center; padding: 56px 16px 16px; border: 0; cursor: pointer;
+  background: linear-gradient(to bottom, transparent, var(--card-solid, #24103f) 62%); color: var(--ink); font: 600 14px var(--sans); }
+.more-button span { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--glass-line); background: var(--glass); }
+.more-button:hover span, .more-button:focus-visible span { border-color: var(--accent); color: var(--accent); }
+.project-card.expanded .more-button { position: static; padding: 4px 16px 18px; background: none; margin-top: auto; }
+[data-theme='light'] .more-button { --card-solid: #fbf1f7; }
+.project-grid:not(.paged) .more-button { display: none; }
+.project-grid:not(.paged) > .project-card { height: auto; }
 @media (max-width: 760px) {
   /* Phones have no room for half-size neighbours beside the open project: they just peek in. */
-  .project-grid { --peek: 8%; --side: 0.9; gap: 10px; }
+  .project-grid { --peek: 8%; --side: 0.9; gap: 10px; --tile-h: 500px; }
+  /* A phone-width 16:10 box is too short for the live demo's button. */
+  .project-grid .live-board { aspect-ratio: auto; }
   .carousel-bar { flex-direction: column; align-items: flex-start; }
 }
 @media (forced-colors: active) { .carousel-button { border: 1px solid ButtonText; } }
