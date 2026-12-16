@@ -458,6 +458,9 @@ body { position: relative; overflow-x: clip; }
 .project-grid.paged > .project-card.after { transform-origin: left center; }
 .project-grid.paged > .project-card:not(.is-current) * { pointer-events: none; }
 .project-grid.paged > .project-card:not(.is-current):hover { box-shadow: 0 0 0 3px var(--accent); }
+/* Each card fits on screen together with the filter bar and arrows, and scrolls inside if its
+   details are longer, so pressing an arrow never pushes the text you are reading off screen. */
+.project-grid.paged > .project-card { max-height: var(--card-max, min(760px, calc(100svh - 190px))); overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
 @media (prefers-reduced-motion: reduce) { .project-grid > .project-card { transition: none; } }
 /* Every slide stacks: title, picture or live board, then the details. */
 .project-grid > .project-card.featured-card { grid-template-columns: 1fr; }

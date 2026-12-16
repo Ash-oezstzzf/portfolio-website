@@ -77,10 +77,19 @@
     var list = shown(), at = list.indexOf(open);
     track.classList.toggle('paged', list.length > 2);
     list.forEach(function (card, i) {
+      if (i === at && !card.classList.contains('is-current')) card.scrollTop = 0;
       card.classList.toggle('is-current', i === at);
       card.classList.toggle('before', i < at);
       card.classList.toggle('after', i > at);
     });
+  }
+  // After an arrow press, bring the whole carousel on screen if part of it is cut off, so the new
+  // project can be read without hunting for it.
+  function keepInView() {
+    var bar = document.querySelector('.carousel-bar'), top = bar.getBoundingClientRect().top, bottom = track.getBoundingClientRect().bottom;
+    // window.scrollBy rather than scrollIntoView: Chrome drops a smooth scrollIntoView that starts
+    // while the track itself is still smooth-scrolling.
+    if (top < 80 || bottom > window.innerHeight) window.scrollBy({ top: top - 92, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
   // Clicking a small neighbour brings it to the middle at full size instead of following its links.
   track.addEventListener('click', function (e) {
@@ -88,6 +97,7 @@
     if (!card || !track.classList.contains('paged') || card.classList.contains('is-current')) return;
     e.preventDefault();
     go(card.classList.contains('after') ? 1 : -1);
+    keepInView();
     schedule();
   });
   // Tabbing into a small neighbour brings it to the middle too, so focus is never on a half-size card.
@@ -164,7 +174,7 @@
     if (!button) return;
     var action = button.dataset.carousel;
     if (action === 'pause') { userPaused = !userPaused; showPause(); }
-    else go(action === 'next' ? 1 : -1);
+    else { go(action === 'next' ? 1 : -1); keepInView(); }
     schedule();
   });
   [track, controls].forEach(function (el) {
@@ -188,7 +198,14 @@
     if (canLoop()) roomBehind(stepWidth());
     markCurrent();
   }
+  // The open card is as tall as the window allows below the sticky top bar and the filter bar, so
+  // the bar, the arrows and the whole card are on screen together.
+  function fitCards() {
+    var bar = document.querySelector('.carousel-bar'), barSpace = bar.offsetHeight + parseFloat(getComputedStyle(bar).marginBottom);
+    track.style.setProperty('--card-max', Math.max(320, Math.min(760, window.innerHeight - 92 - barSpace - 40)) + 'px');
+  }
   function refreshControls() {
+    fitCards();
     track.classList.toggle('few', shown().length <= 2);
     controls.hidden = false;
     controls.querySelectorAll('[data-carousel="prev"], [data-carousel="next"]').forEach(function (b) { b.disabled = !canScroll(); });
