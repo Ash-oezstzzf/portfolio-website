@@ -77,7 +77,7 @@
     var list = shown(), at = list.indexOf(open);
     track.classList.toggle('paged', list.length > 2);
     list.forEach(function (card, i) {
-      if (i !== at && card.classList.contains('expanded')) setExpanded(card, false);
+      if (i !== at && card.classList.contains('expanded')) setExpanded(card, false, true);
       card.classList.toggle('is-current', i === at);
       card.classList.toggle('before', i < at);
       card.classList.toggle('after', i > at);
@@ -123,9 +123,26 @@
       if (e.target.getBoundingClientRect().bottom > more.getBoundingClientRect().top) setExpanded(card, true);
     });
   });
-  function setExpanded(card, open) {
+  // Height cannot animate to "auto" in CSS, so the tile is pinned at its current pixel height,
+  // switched, measured, and then eased to the new height; afterwards it goes back to auto.
+  function setExpanded(card, open, instant) {
     var more = card.querySelector('.more-button');
+    var from = card.offsetHeight;
     card.classList.toggle('expanded', open);
+    if (!instant && !reduceMotion) {
+      card.style.height = '';
+      var to = card.offsetHeight;
+      // Pin the old height with transitions off, or pinning would itself start an animation.
+      card.style.transition = 'none';
+      card.style.height = from + 'px';
+      void card.offsetHeight;
+      card.style.transition = '';
+      card.style.height = to + 'px';
+      clearTimeout(card.heightTimer);
+      card.heightTimer = setTimeout(function () { card.style.height = ''; }, 480);
+    } else {
+      card.style.height = '';
+    }
     more.setAttribute('aria-expanded', String(open));
     more.firstChild.textContent = open ? 'Show less' : 'More details';
     schedule();

@@ -449,7 +449,7 @@ body { position: relative; overflow-x: clip; }
   padding: 8px var(--peek) 22px; margin: -8px 0 0; scrollbar-width: none; }
 .project-grid::-webkit-scrollbar { display: none; }
 .project-grid.no-snap { scroll-snap-type: none; }
-.project-grid > .project-card { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease; }
+.project-grid > .project-card { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease, height 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
 /* The neighbours shrink to half size and tuck in against the open project, so the previous, current
    and next one are all in view. Scaling from the inner edge keeps the same gap on both sides.
    Clicking a small one brings it to the middle at full size (script.js). */
