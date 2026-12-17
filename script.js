@@ -303,8 +303,12 @@
 
   // ---- Reveal on scroll ----------------------------------------------------
   var revealTargets = document.querySelectorAll('.stats > div, .section-heading, .carousel-bar, .project-grid, .approach-title, .steps li, .contact-section');
+  // Where the browser can tie animations to the scrollbar, styles.css does the reveal continuously
+  // (.scroll-linked); this observer then only starts the count-up numbers.
+  var scrollLinked = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  if (scrollLinked) root.classList.add('scroll-linked');
   if ('IntersectionObserver' in window && !reduceMotion) {
-    root.classList.add('reveal-ready');
+    if (!scrollLinked) root.classList.add('reveal-ready');
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;

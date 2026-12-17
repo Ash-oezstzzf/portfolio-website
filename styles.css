@@ -520,3 +520,37 @@ body { position: relative; overflow-x: clip; }
   .button, .button::before { transition: none; }
 }
 @media (forced-colors: active) { .button::before { display: none; } }
+
+/* ---- Continuous scroll ------------------------------------------------------------------------
+   Sections are tied to the scrollbar itself rather than popping in once: each one rises and comes
+   into focus as it scrolls into view, and the hero, numbers and steps settle back as they leave, so
+   moving down the page feels like one continuous motion. Scrolling back up plays it in reverse.
+   CSS scroll-driven animations, so no script runs per frame. Browsers without them keep the
+   one-time reveal from script.js; visitors who ask for reduced motion get no movement at all.
+   The animation shorthand resets animation-timeline, so every shorthand is followed by its timeline.
+   Keyframes use the individual translate/scale properties so they add to the transforms that
+   the parallax script and hover effects already set. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-linked .hero { animation: settle-back linear forwards; animation-timeline: view(); animation-range: exit 10% exit 100%; }
+    .scroll-linked .stats,
+    .scroll-linked .section-heading,
+    .scroll-linked .carousel-bar,
+    .scroll-linked .project-grid,
+    .scroll-linked .github-status,
+    .scroll-linked .approach-title,
+    .scroll-linked .steps li,
+    .scroll-linked .contact-section { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .scroll-linked .stats,
+    .scroll-linked .steps li { animation: rise-in linear both, settle-back linear forwards; animation-timeline: view(), view(); animation-range: entry 0% cover 30%, exit 20% exit 100%; }
+    .scroll-linked .contact-section { animation-name: grow-in; animation-range: entry 0% cover 40%; }
+  }
+}
+@keyframes rise-in { from { opacity: 0; translate: 0 70px; scale: 0.96; } }
+@keyframes grow-in { from { opacity: 0.2; translate: 0 50px; scale: 0.9; } }
+@keyframes settle-back { to { opacity: 0.25; scale: 0.94; } }
+
+/* The approach title stays in view while its three steps scroll past it. */
+@media (min-width: 1051px) {
+  .approach-title { position: sticky; top: 112px; align-self: start; }
+}
